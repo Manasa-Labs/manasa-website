@@ -5,12 +5,31 @@
 }
 
 html,
-body,
-#root {
+body {
   width: 100%;
-  height: 100%;
   margin: 0;
   padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+::selection {
+  background: #ef4444;
+  color: #fff;
+}
+
+a:focus-visible {
+  outline: 2px solid #ef4444;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -39,7 +58,7 @@ svg {
 
 canvas {
   opacity: 0;
-  touch-action: none;
+  touch-action: pan-y;
   animation: fade-in 5s ease 1s forwards;
 }
 

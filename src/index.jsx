@@ -1,53 +1,7 @@
-import { AnimatePresence, motion } from "motion/react";
 import { Suspense, lazy, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 const LazyApp = lazy(() => import("./App.jsx"));
-
-const headlines = [
-  <>
-    Your competitors are already using AI.{" "}
-    <span className="text-red-500">Are you?</span>
-  </>,
-  <>
-    Slash costs by 40% <span className="text-red-500">with AI.</span>
-  </>,
-  <>
-    We build AI systems that make your business{" "}
-    <span className="text-red-500">run itself.</span>
-  </>,
-  <>
-    AI is reshaping operations.{" "}
-    <span className="text-red-500">You have 16 weeks to lead or lag.</span>
-  </>,
-];
-
-function RotatingHeadline({ texts, interval = 3000 }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % texts.length);
-    }, interval);
-
-    return () => clearInterval(timer);
-  }, [texts.length, interval]);
-  return (
-    <AnimatePresence mode="wait">
-      <motion.span
-        key={currentIndex}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -20 }}
-        transition={{ duration: 0.14, ease: "easeInOut" }}
-        className="inline-block"
-      >
-        <h1 className="mb-4 text-3xl font-bold text-white sm:text-5xl font-display">
-          {texts[currentIndex]}
-        </h1>
-      </motion.span>
-    </AnimatePresence>
-  );
-}
 
 export function Overlay() {
   return (
@@ -63,20 +17,30 @@ export function Overlay() {
     >
       <div className="absolute inset-0 z-0 bg-black/30" />
 
-      <section className="relative z-10 max-w-2xl px-4 mx-auto text-center -translate-y-1/2 top-1/2">
-        <RotatingHeadline texts={headlines} interval={5000} />
-        <p className="text-lg text-gray-200 sm:text-xl">
-          An independent, self-funded research lab in Sri Lanka, working on
-          language technologies, document and media intelligence, public data
-          and affordable computing.
+      <section className="relative z-10 max-w-3xl px-6 mx-auto text-center -translate-y-1/2 top-1/2">
+        <h1 className="mb-5 text-4xl font-bold text-white sm:text-6xl font-display">
+          An independent research lab,{" "}
+          <span className="text-red-500">built from Sri Lanka.</span>
+        </h1>
+        <p className="max-w-2xl mx-auto text-lg text-gray-200 sm:text-xl">
+          Manasa Labs builds tools that collect information that's hard to get
+          at, connect records that belong together, and turn the result into
+          something people can use.
         </p>
+        <a
+          href="#projects"
+          style={{ pointerEvents: "auto" }}
+          className="inline-block mt-8 text-base text-white transition border-b border-white/40 hover:border-red-500 hover:text-red-500"
+        >
+          See the work ↓
+        </a>
       </section>
       <div className="absolute w-48 bottom-5 left-5 md:w-72 md:bottom-10 md:left-10 sm:w-64 sm:bottom-10 sm:left-10 lg:w-96 lg:bottom-12 lg:left-12 xl:w-72 2xl:w-96">
         <img src="logo-dark.png" alt="Manasa Logo" />
       </div>
       <div className="absolute hidden bottom-5 right-5 md:bottom-10 md:right-10 sm:bottom-10 sm:right-10 lg:bottom-12 lg:right-12 xl:bottom-10 xl:right-10 2xl:bottom-12 2xl:right-12 md:block">
         <a
-          href="mailto:contact@manasa.ai"
+          href="mailto:ask@manasa.ai"
           onClick={() =>
             gtag("event", "email_click", {
               event_category: "contact",
