@@ -65,26 +65,11 @@ export function Overlay() {
 
       <section className="relative z-10 max-w-2xl px-4 mx-auto text-center -translate-y-1/2 top-1/2">
         <RotatingHeadline texts={headlines} interval={5000} />
-        <p className="mb-8 text-lg text-gray-200 sm:text-xl">
-          Transform your operations in just 16 weeks—scalable, efficient,
-          future-ready.
+        <p className="text-lg text-gray-200 sm:text-xl">
+          An independent, self-funded research lab in Sri Lanka, working on
+          language technologies, document and media intelligence, public data
+          and affordable computing.
         </p>
-        <a
-          href="https://cal.com/manasa-labs/free-strategic-roadmap"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Get a Free Strategic Roadmap"
-          onClick={() =>
-            gtag("event", "cta_click", {
-              event_category: "engagement",
-              event_label: "free_strategic_roadmap",
-            })
-          }
-          style={{ pointerEvents: "auto" }}
-          className="inline-block px-6 py-3 font-medium text-black transition bg-white rounded-full shadow-lg hover:bg-red-500 hover:text-white hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50"
-        >
-          <span>Get your Free Strategic Roadmap →</span>
-        </a>
       </section>
       <div className="absolute w-48 bottom-5 left-5 md:w-72 md:bottom-10 md:left-10 sm:w-64 sm:bottom-10 sm:left-10 lg:w-96 lg:bottom-12 lg:left-12 xl:w-72 2xl:w-96">
         <img src="logo-dark.png" alt="Manasa Logo" />
