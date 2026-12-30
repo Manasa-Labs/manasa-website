@@ -23,12 +23,11 @@ export function Overlay() {
           <span className="text-red-500">built from Sri Lanka.</span>
         </h1>
         <p className="max-w-2xl mx-auto text-lg text-gray-200 sm:text-xl">
-          Manasa Labs builds tools that collect information that's hard to get
-          at, connect records that belong together, and turn the result into
-          something people can use.
+          Manasa Labs builds computational tools that help people understand
+          complex and fragmented information.
         </p>
         <a
-          href="#projects"
+          href="#work"
           style={{ pointerEvents: "auto" }}
           className="inline-block mt-8 text-base text-white transition border-b border-white/40 hover:border-red-500 hover:text-red-500"
         >
